@@ -1,19 +1,27 @@
 pipeline {
     agent any
 
+    environment {
+        IMAGE = "agent-mail"
+        TAG   = "${env.GIT_COMMIT.take(7)}"
+    }
+
     stages {
-        stage('Checkout') {
+        stage('Build and Test') {
             steps {
-                checkout scm
-                sh 'ls -la'
+                sh 'mvn -B clean verify'
             }
         }
-        stage('Check Tools') {
+        stage('Docker Build') {
             steps {
-                sh 'git --version'
-                sh 'docker --version || echo "Docker not installed"'
-                sh 'mvn -version || echo "Maven not installed"'
+                sh 'docker build -t $IMAGE:$TAG .'
             }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
         }
     }
 }
