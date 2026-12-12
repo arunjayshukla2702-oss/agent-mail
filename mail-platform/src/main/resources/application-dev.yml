@@ -1,0 +1,24 @@
+# Local development: only Postgres required. Redis/Kafka use in-process fallbacks,
+# LLM + Graph use deterministic stubs, embeddings use the offline hashing engine
+# (no embedding server needed). Verbose logging for the app package.
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  redis:
+    enabled: false
+  kafka:
+    enabled: false
+  security:
+    mode: permit-all
+  llm:
+    provider: stub
+  graph:
+    enabled: false
+  rag:
+    embedding-provider: hashing
+
+logging:
+  level:
+    com.bank.mail: DEBUG

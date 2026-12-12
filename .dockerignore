@@ -1,0 +1,12 @@
+**/target/
+**/node_modules/
+mail-admin-ui/dist/
+.git/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+docs/
+v3.md
+technical-complete-track.md

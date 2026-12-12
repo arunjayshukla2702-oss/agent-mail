@@ -1,0 +1,42 @@
+# Java / Maven
+target/
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+dependency-reduced-pom.xml
+
+# Node / Angular
+node_modules/
+mail-admin-ui/dist/
+mail-platform/src/main/resources/static/*
+!mail-platform/src/main/resources/static/.gitkeep
+!mail-platform/src/main/resources/static/index.html
+.angular/
+npm-debug.log*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+*.local.env
+secrets/
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+
+# Test / build artifacts
+.surefire/
+coverage/

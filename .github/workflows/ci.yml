@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend build + unit/arch/golden-set tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      # Runs unit tests + ArchUnit boundary gate + golden-set eval (no DB/LLM needed).
+      - name: Build & test
+        run: mvn -B -DskipUI -f mail-platform/pom.xml clean verify
+
+  integration:
+    name: Pipeline integration test (Postgres + pgvector)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: mailauto
+          POSTGRES_USER: mailauto
+          POSTGRES_PASSWORD: mailauto
+        ports: ['5544:5432']
+        options: >-
+          --health-cmd "pg_isready -U mailauto" --health-interval 5s
+          --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Integration test
+        env:
+          IT_DB: 'true'
+        run: mvn -B -DskipUI -f mail-platform/pom.xml test -Dtest=PipelineIntegrationTest
+
+  frontend:
+    name: Angular UI build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mail-admin-ui/package-lock.json
+      - run: npm ci
+        working-directory: mail-admin-ui
+      - run: npm run build
+        working-directory: mail-admin-ui

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GENIUSMAIL logging. Reuses Spring Boot's defaults but routes the message through
+  the PII masking converter (§16.1) so no card/PAN/Aadhaar/phone/CVV can leak into
+  logs, and includes the correlation id from the MDC (§H observability).
+-->
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <conversionRule conversionWord="mmsg"
+                    converterClass="com.bank.mail.shared.log.PiiLogMaskingConverter"/>
+
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{correlationId:-}] [%t] %-40.40logger{39} : %mmsg%n"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

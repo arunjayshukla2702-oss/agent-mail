@@ -1,0 +1,20 @@
+{"input": "My credit card ending ****1234 was stolen yesterday, please block it immediately", "category": "CARD_BLOCK"}
+{"input": "I noticed an unauthorized transaction, this looks like fraud on my card", "category": "FRAUD_REPORTING"}
+{"input": "Please reset my card PIN, I have forgotten it", "category": "PIN_ISSUES"}
+{"input": "I want to request a credit limit increase on my card", "category": "CREDIT_LIMIT"}
+{"input": "There is a duplicate charge on my statement, I want to dispute this transaction", "category": "TRANSACTION_DISPUTE"}
+{"input": "Please send me my monthly statement as a PDF", "category": "STATEMENT_REQUEST"}
+{"input": "My reward points balance is wrong, points were not credited for my spend", "category": "REWARD_POINTS"}
+{"input": "I want to convert my purchase to EMI installments", "category": "EMI_INSTALLMENTS"}
+{"input": "Please activate my new replacement card", "category": "CARD_ACTIVATION"}
+{"input": "I need to enable international usage on my card for travel abroad", "category": "INTERNATIONAL_USAGE"}
+{"input": "Please close my card and process the closure", "category": "CARD_CLOSURE"}
+{"input": "My online transaction was declined and OTP not received", "category": "ONLINE_TXN_DECLINE"}
+{"input": "My refund has not been credited yet, refund pending", "category": "REFUND_STATUS"}
+{"input": "I want to update my registered address and mobile number", "category": "ADDRESS_CONTACT_UPDATE"}
+{"input": "This is a complaint, I want to escalate the poor service to a grievance officer", "category": "COMPLAINT_ESCALATION"}
+{"input": "Please set up autopay standing instruction for my bill payment", "category": "AUTOPAY_BILL_PAYMENT"}
+{"input": "Thank you so much, the support was excellent, I appreciate the great service", "category": "PRAISE_APPRECIATION"}
+{"input": "I have a general enquiry about eligibility and the documents needed to apply", "category": "GENERAL_ENQUIRY"}
+{"input": "My card annual fee and late payment fee look wrong, please explain these charges", "category": "CHARGES_FEES"}
+{"input": "My damaged card needs a replacement, please issue a new one", "category": "CARD_REPLACEMENT"}
